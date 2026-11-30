@@ -478,6 +478,13 @@ def test_virgula_fora_de_chamada():
     assert erro("x = 1, 2")["encontrado"] == "','"
 
 
+def test_virgula_no_lugar_de_um_valor():
+    # Achado pela medição de cobertura (Etapa 5): a mensagem genérica de "valor esperado".
+    e = erro("x = ,")
+    assert (e["linha"], e["coluna"], e["encontrado"]) == (1, 5, "','")
+    assert "depois de '=' era esperado um valor (número, texto, nome ou '(')" in e["mensagem"]
+
+
 # ---------- Recuperação de erros ----------
 
 def test_acumula_um_erro_por_comando():
