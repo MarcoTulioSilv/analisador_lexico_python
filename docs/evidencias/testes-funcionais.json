@@ -1,0 +1,123 @@
+{
+  "aprovados": 13,
+  "total": 13,
+  "casos": [
+    {
+      "id": "T01",
+      "categoria": "Válido",
+      "descricao": "Atribuição simples",
+      "entrada": "idade = 17",
+      "http": 200,
+      "passou": true,
+      "observado": "HTTP 200; tokens=['idade', '=', '17']; AST=['ATRIBUICAO(idade, 17)']"
+    },
+    {
+      "id": "T02",
+      "categoria": "Válido",
+      "descricao": "17 e \"17\" viram tokens de tipos diferentes",
+      "entrada": "idade = 17\nidade_texto = \"17\"",
+      "http": 200,
+      "passou": true,
+      "observado": "17 -> LITERAL_INTEIRO; \"17\" -> LITERAL_STRING"
+    },
+    {
+      "id": "T03",
+      "categoria": "Válido",
+      "descricao": "Precedência e associatividade na AST",
+      "entrada": "resultado = 10 + 5 * 2\nsubtracao = 20 - 5 - 3\ncom_parenteses = (10 + 5) * 2",
+      "http": 200,
+      "passou": true,
+      "observado": "AST=['ATRIBUICAO(resultado, ADICAO(10, MULTIPLICACAO(5, 2)))', 'ATRIBUICAO(subtracao, SUBTRACAO(SUBTRACAO(20, 5), 3))', 'ATRIBUICAO(com_parenteses, MULTIPLICACAO(ADICAO(10, 5), 2))']"
+    },
+    {
+      "id": "T04",
+      "categoria": "Válido",
+      "descricao": "Lógica, comparação e chamada de função",
+      "entrada": "idade = 17\npode_votar = idade >= 16 and not (idade > 70)\nprint(\"Vota?\", pode_votar)",
+      "http": 200,
+      "passou": true,
+      "observado": "AST=['ATRIBUICAO(idade, 17)', 'ATRIBUICAO(pode_votar, E_LOGICO(COMPARACAO(idade, 16), NAO_LOGICO(COMPARACAO(idade, 70))))', 'CHAMADA_FUNCAO(print, \"Vota?\", pode_votar)']"
+    },
+    {
+      "id": "T05",
+      "categoria": "Erro léxico",
+      "descricao": "Caractere não reconhecido com linha e coluna",
+      "entrada": "email = ana@escola",
+      "http": 200,
+      "passou": true,
+      "observado": "erros léxicos=[('@', 1, 12)]"
+    },
+    {
+      "id": "T06",
+      "categoria": "Erro léxico",
+      "descricao": "String não fechada",
+      "entrada": "nome = \"Ana",
+      "http": 200,
+      "passou": true,
+      "observado": "erros léxicos=[('\"Ana', 8)]"
+    },
+    {
+      "id": "T07",
+      "categoria": "Erro léxico",
+      "descricao": "Vários erros léxicos acumulados",
+      "entrada": "preco = 10.5.2\nemail = ana@escola\ntotal = 12abc",
+      "http": 200,
+      "passou": true,
+      "observado": "3 erros léxicos: [('10.5.2', 1), ('@', 2), ('12abc', 3)]"
+    },
+    {
+      "id": "T08",
+      "categoria": "Erro sintático",
+      "descricao": "Expressão incompleta: encontrado, esperado e regra",
+      "entrada": "x = 5 +",
+      "http": 200,
+      "passou": true,
+      "observado": "erros sintáticos=[(1, 8, 'o fim do código')]; ast=None"
+    },
+    {
+      "id": "T09",
+      "categoria": "Erro sintático",
+      "descricao": "Recuperação: um erro por comando",
+      "entrada": "x = 5 +\ny = * 2\nz = (1 + 2))\n17 = idade",
+      "http": 200,
+      "passou": true,
+      "observado": "4 erros sintáticos nas linhas [1, 2, 3, 4]"
+    },
+    {
+      "id": "T10",
+      "categoria": "Erro léxico + sintático",
+      "descricao": "Linha com erro léxico é pulada pelo parser",
+      "entrada": "x = 1 @ 2\ny = 2 + 3",
+      "http": 200,
+      "passou": true,
+      "observado": "léxicos=['@']; sintáticos=0; linhas_ignoradas=[1]; AST=['ATRIBUICAO(y, ADICAO(2, 3))']"
+    },
+    {
+      "id": "T11",
+      "categoria": "Borda",
+      "descricao": "Entrada vazia (só espaços)",
+      "entrada": "   \n\t ",
+      "http": 400,
+      "passou": true,
+      "observado": "HTTP 400; {'erro': 'Informe um código-fonte antes de solicitar a análise.', 'recebido': False}"
+    },
+    {
+      "id": "T12",
+      "categoria": "Borda",
+      "descricao": "Aninhamento extremo vira erro explicado, não falha",
+      "entrada": "x = ((((((((((((((((((((((((((((((((((((((((((((((((((((((((... (8005 caracteres)",
+      "http": 200,
+      "passou": true,
+      "observado": "HTTP 200; erro sintático: Erro sintático na linha 1, coluna 55: a expressão está aninhada ou lon..."
+    },
+    {
+      "id": "T13",
+      "categoria": "Consistência entre etapas",
+      "descricao": "Derivação e AST coerentes com os tokens",
+      "entrada": "r = (10 + 5) * 2\nok = 0 <= r < 100 and not False\nprint(\"r:\", r, ok)",
+      "http": 200,
+      "passou": true,
+      "observado": "30 tokens; folhas da derivação iguais aos tokens: True; posições das folhas da AST contidas nas dos tokens: True"
+    }
+  ]
+}
