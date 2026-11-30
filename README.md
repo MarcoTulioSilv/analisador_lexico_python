@@ -577,9 +577,30 @@ prints em `docs/evidencias/` (`interface.png`, `erros-lexicos.png`, `celular.png
 gerados pelos próprios testes. Os casos de teste planejados para o artigo, e onde cada um é testado,
 estão em [docs/casos-de-teste.md](docs/casos-de-teste.md).
 
-**Resultado mais recente:** 533 testes, todos aprovados (416 do backend e 117 de navegador). O
-histórico de execuções, com comandos, contagens e falhas corrigidas, fica em
-[docs/testes.md](docs/testes.md).
+**Resultado mais recente:** 534 testes, todos aprovados (417 do backend e 117 de navegador), com
+**99% de cobertura** de código do backend. O histórico de execuções, com comandos, contagens e falhas
+corrigidas, fica em [docs/testes.md](docs/testes.md).
+
+## Avaliação (Etapa 5)
+
+A avaliação segue um protocolo definido antes da aplicação e fundamentado na literatura:
+
+| Documento | Conteúdo |
+| --- | --- |
+| [docs/avaliacao/protocolo-de-avaliacao.md](docs/avaliacao/protocolo-de-avaliacao.md) | Síntese dos artigos consultados, justificativa do método, perguntas de avaliação, procedimento, privacidade, plano de análise e ameaças à validade |
+| [docs/avaliacao/formulario-google-forms.md](docs/avaliacao/formulario-google-forms.md) | Formulário anônimo de avaliação por pares, com as perguntas sobre a novidade (construção passo a passo e regra da gramática visível) |
+| [docs/avaliacao/roteiro-demonstracao.md](docs/avaliacao/roteiro-demonstracao.md) | Roteiro padronizado da demonstração assistida pelos avaliadores |
+| [docs/avaliacao/testes-funcionais.md](docs/avaliacao/testes-funcionais.md) | 13 casos funcionais (válidos e inválidos) executados contra a API real, mais as métricas de aprovação e de cobertura |
+
+**Método:** testes funcionais estruturados, mais um questionário Likert de revisão por pares adaptado do
+LORI (Leacock e Nesbit, 2007), com perguntas específicas sobre a novidade. Os avaliadores assistem a
+uma demonstração e não usam a ferramenta, por isso o SUS não é aplicado. Essa e outras limitações estão
+no protocolo.
+
+```bash
+# testes funcionais (com o sistema no ar)
+docker compose --profile testes run --rm testes python testes_funcionais.py
+```
 
 ## Limitações conhecidas
 

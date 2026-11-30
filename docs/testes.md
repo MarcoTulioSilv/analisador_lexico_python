@@ -4,6 +4,48 @@ Cada execução relevante fica registrada aqui, da mais recente para a mais anti
 
 ---
 
+## 2026-11-30: Etapa 5A, testes funcionais estruturados e cobertura
+
+**Tipos:** funcionais (casos documentados contra a API real), regressão (as duas suítes inteiras) e
+medição de cobertura. Não houve mudança no código da aplicação nesta etapa.
+
+**Comandos:**
+
+```bash
+docker compose up --build -d
+docker compose --profile testes run --rm testes python testes_funcionais.py
+docker compose run --rm backend pytest
+docker compose --profile testes run --rm testes
+docker compose run --rm --no-deps backend sh -c "pip install -q coverage==7.6.10 && coverage run --branch --source=. --omit='tests/*' -m pytest -q && coverage report -m"
+```
+
+**Resultado:**
+
+| Conjunto | Aprovados | Reprovados |
+| --- | --- | --- |
+| Casos funcionais T01–T13 (`testes/testes_funcionais.py`) | 13 | 0 |
+| Backend (`backend/tests/`) | 417 | 0 |
+| Navegador (`testes/`) | 117 | 0 |
+| Cobertura do backend (comandos e desvios) | 99% | |
+
+Os casos, as saídas observadas e a tabela de cobertura por módulo estão em
+[avaliacao/testes-funcionais.md](avaliacao/testes-funcionais.md). A saída completa está em
+`docs/evidencias/testes-funcionais.json`.
+
+**Falhas encontradas e correções:**
+- **Trecho sem teste:** a primeira medição de cobertura apontou que `parser.py:539` (a mensagem genérica
+  "era esperado um valor", alcançável com `x = ,`) nunca era exercitada. O comportamento estava
+  correto. Foi criado `test_parser.py::test_virgula_no_lugar_de_um_valor`, e o backend passou de 416
+  para 417 testes.
+- As 3 linhas que continuam sem cobertura são caminhos defensivos ou o `app.run` do Flask. A
+  justificativa de cada uma está no documento de testes funcionais.
+
+**Pendências:**
+- aplicar o formulário com os colegas;
+- escrever `docs/avaliacao/resultados-e-analise.md` (Etapa 5B).
+
+---
+
 ## 2026-11-17: Etapa 4B, árvore sintática na interface
 
 **Tipos:** interface, integração e ponta a ponta (Playwright/Chromium), implantação e regressão
